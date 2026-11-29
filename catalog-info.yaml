@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: idp-hello-svc-2
+  description: hello service 2 from idp
+  annotations:
+    github.com/project-slug: lloydwu/idp-hello-svc-2
+    backstage.io/techdocs-ref: dir:.
+    argocd/app-name: idp-hello-svc-2
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/guests

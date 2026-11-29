@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: idp-hello-svc-2
+  namespace: argocd
+  labels:
+    app: idp-hello-svc-2
+    managed-by: backstage
+spec:
+  project: idp-apps
+  source:
+    repoURL: https://github.com/lloydwu/idp-hello-svc-2
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: idp-hello-svc-2
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

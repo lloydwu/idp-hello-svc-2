@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: idp-hello-svc-2
+  namespace: idp-hello-svc-2
+  labels:
+    app: idp-hello-svc-2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: idp-hello-svc-2
+  template:
+    metadata:
+      labels:
+        app: idp-hello-svc-2
+    spec:
+      containers:
+        - name: idp-hello-svc-2
+          image: ghcr.io/lloydwu/idp-hello-svc-2:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 5
